@@ -16,11 +16,11 @@ public class User {
     @Column(nullable = false)
     private String password;
 
+    @Enumerated(EnumType.STRING)  // Guardará el rol como texto en la base de datos
     @Column(nullable = false)
-    private String role; // ADMIN, PROFESSOR, STUDENT
+    private Role role; // ADMIN, STUDENT, TEACHER
 
     // Getters y Setters
-
     public Long getId() {
         return id;
     }
@@ -45,11 +45,11 @@ public class User {
         this.password = password;
     }
 
-    public String getRole() {
+    public Role getRole() {
         return role;
     }
 
-    public void setRole(String role) {
+    public void setRole(Role role) {
         this.role = role;
     }
 }
