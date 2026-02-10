@@ -3,6 +3,10 @@ package com.fullstack.backend.service;
 import com.fullstack.backend.entity.User;
 import com.fullstack.backend.entity.Role;
 import com.fullstack.backend.repository.UserRepository;
+
+import java.util.List;
+
+import org.jspecify.annotations.Nullable;
 import org.springframework.stereotype.Service;
 
 @Service
@@ -66,4 +70,12 @@ public class UserService {
     public User findByUsername(String username) {
         return userRepository.findByUsername(username.trim().toLowerCase()).orElse(null);
     }
+
+    public @Nullable Object findAll() {
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'findAll'");
+    }
+    public List<User> findAll1() {
+    return userRepository.findAll();
+}
 }
