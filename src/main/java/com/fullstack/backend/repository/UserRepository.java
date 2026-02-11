@@ -1,9 +1,9 @@
 package com.fullstack.backend.repository;
 
-import com.fullstack.backend.entity.Role;
 import com.fullstack.backend.entity.User;
 import org.springframework.data.jpa.repository.JpaRepository;
 
+import java.util.List;
 import java.util.Optional;
 
 public interface UserRepository extends JpaRepository<User, Long> {
@@ -12,5 +12,9 @@ public interface UserRepository extends JpaRepository<User, Long> {
 
     boolean existsByUsername(String username);
 
-    long countByRole(Role role); // ✅ CAMBIO CLAVE
+    long countByRole(String role); // ✅ CAMBIO CLAVE
+    
+    List<User> findByRole(String role);
+
+
 }
