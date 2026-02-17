@@ -11,14 +11,21 @@ public class User {
     private Long id;
 
     @Column(unique = true, nullable = false)
-    private String username; // correo
+    private String username; // En tu caso, puede ser el correo o el DNI
 
     @Column(nullable = false)
     private String password;
 
-    @Enumerated(EnumType.STRING)  // Guardará el rol como texto en la base de datos
+    @Enumerated(EnumType.STRING)
     @Column(nullable = false)
     private Role role; // ADMIN, STUDENT, TEACHER
+
+    // NUEVO CAMPO: Control de seguridad para cambio de clave
+    @Column(nullable = false)
+    private boolean mustChangePassword = true; 
+
+    // Constructor vacío obligatorio para JPA
+    public User() {}
 
     // Getters y Setters
     public Long getId() {
@@ -51,5 +58,14 @@ public class User {
 
     public void setRole(Role role) {
         this.role = role;
+    }
+
+    // Getters y Setters para el nuevo campo
+    public boolean isMustChangePassword() {
+        return mustChangePassword;
+    }
+
+    public void setMustChangePassword(boolean mustChangePassword) {
+        this.mustChangePassword = mustChangePassword;
     }
 }

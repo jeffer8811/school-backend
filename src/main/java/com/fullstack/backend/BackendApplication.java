@@ -12,14 +12,17 @@ public class BackendApplication {
     public static void main(String[] args) {
         SpringApplication.run(BackendApplication.class, args);
     }
-     @Bean
+@Bean
     public WebMvcConfigurer corsConfigurer() {
         return new WebMvcConfigurer() {
             @Override
             public void addCorsMappings(CorsRegistry registry) {
-                registry.addMapping("/**") // todos los endpoints
-                        .allowedOrigins("http://localhost:5173") // tu front
-                        .allowedMethods("GET","POST","PUT","DELETE","OPTIONS");
+                registry.addMapping("/**")
+                        .allowedOriginPatterns("*") // <--- ESTO es la clave (Patterns, no Origins)
+                        .allowedMethods("GET", "POST", "PUT", "DELETE", "OPTIONS")
+                        .allowedHeaders("*")
+                        .allowCredentials(true);
             }
         };
-}}
+    }
+}

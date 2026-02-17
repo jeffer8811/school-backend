@@ -1,6 +1,7 @@
 package com.fullstack.backend.service;
 
 import java.util.List;
+import java.util.Optional;
 
 import org.springframework.stereotype.Service;
 
@@ -40,4 +41,15 @@ public class StudentService {
         existing.setGrade(student.getGrade());
         return studentRepository.save(existing);
     }
+
+    public Optional<Student> getStudentByDni(String dni) {
+        return studentRepository.findByDni(dni);
+    }
+
+    // Al borrar un alumno, recuerda borrar también su acceso (User) si es necesario
+    public void deleteStudent(Long id) {
+        studentRepository.deleteById(id);
+    }
+    
+    
 }
