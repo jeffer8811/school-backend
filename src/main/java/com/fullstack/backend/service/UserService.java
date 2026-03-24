@@ -3,79 +3,51 @@ package com.fullstack.backend.service;
 import com.fullstack.backend.entity.User;
 import com.fullstack.backend.entity.Role;
 import com.fullstack.backend.repository.UserRepository;
-
-import java.util.List;
-
-import org.jspecify.annotations.Nullable;
 import org.springframework.stereotype.Service;
+import java.util.List;
 
 @Service
 public class UserService {
 
     private final UserRepository userRepository;
 
-    // Constructor para inyectar el repositorio
     public UserService(UserRepository userRepository) {
         this.userRepository = userRepository;
     }
 
-    /**
-     * Asigna un rol automáticamente según el dominio del correo.
-     * @param email Correo del usuario
-     * @return Rol como enum Role: ADMIN, TEACHER o STUDENT
-     */
-    private Role assignRoleByEmail(String email) {
-        String e = email.trim().toLowerCase(); // normalizar email
-
-        if (e.endsWith("@admin.cole.com")) {
-            return Role.ADMIN;
-        } else if (e.endsWith("@profesor.cole.com")) {
-            return Role.TEACHER;
-        } else if (e.endsWith("@estudiante.cole.com")) {
-            return Role.STUDENT;
-        }
-
-        return Role.STUDENT; // rol por defecto
-    }
-
-    /**
-     * Registra un usuario en la base de datos.
-     * Normaliza el correo y asigna el rol automáticamente.
-     * @param user Usuario a registrar
-     * @return Usuario guardado
-     * @throws RuntimeException si el usuario ya existe
-     */
     public User register(User user) {
-        // Normalizar username antes de guardar
-        user.setUsername(user.getUsername().trim().toLowerCase());
+        // 1. Limpiar espacios del DNI/Username
+        String username = user.getUsername().trim();
+        user.setUsername(username);
 
-        // Verificar si ya existe
-        if (userRepository.existsByUsername(user.getUsername())) {
-            throw new RuntimeException("Usuario ya existe");
+        // 2. Validación de existencia
+        if (userRepository.existsByUsername(username)) {
+            throw new RuntimeException("El usuario o DNI ya existe");
         }
 
-        // Asignar rol automáticamente según el email
-        Role role = assignRoleByEmail(user.getUsername());
-        user.setRole(role);
+        // --- SEGURIDAD DE ROLES ---
+        // Si alguien intenta mandarse como ADMIN por el JSON, lo bajamos a STUDENT.
+        // Solo permitimos que el registro cree TEACHER o STUDENT.
+        if (user.getRole() == Role.ADMIN) {
+            user.setRole(Role.STUDENT); 
+        }
 
-        // Guardar usuario
+        // Si no mandan rol (registro manual), por defecto es STUDENT
+        if (user.getRole() == null) {
+            user.setRole(Role.STUDENT);
+        }
+
+        // 3. Forzar cambio de contraseña al entrar por primera vez
+        user.setMustChangePassword(true);
+
         return userRepository.save(user);
     }
 
-    /**
-     * Buscar un usuario por su username (correo)
-     * @param username Correo del usuario
-     * @return Usuario si existe, o null si no existe
-     */
     public User findByUsername(String username) {
-        return userRepository.findByUsername(username.trim().toLowerCase()).orElse(null);
+        return userRepository.findByUsername(username.trim()).orElse(null);
     }
 
-    public @Nullable Object findAll() {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'findAll'");
+    public List<User> findAll() {
+        return userRepository.findAll();
     }
-    public List<User> findAll1() {
-    return userRepository.findAll();
-}
 }

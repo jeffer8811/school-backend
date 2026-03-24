@@ -23,4 +23,5 @@ public interface UserRepository extends JpaRepository<User, Long> {
     // Buscar todos los usuarios que tengan un rol específico (Ej: Lista de Profesores)
     // ✅ USA EL ENUM DIRECTAMENTE
     List<User> findByRole(Role role);
+    
 }

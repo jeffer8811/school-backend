@@ -1,5 +1,6 @@
 package com.fullstack.backend.controller;
 
+import com.fullstack.backend.entity.Role;
 import com.fullstack.backend.entity.User;
 import com.fullstack.backend.repository.UserRepository;
 import com.fullstack.backend.service.UserService;
@@ -53,5 +54,12 @@ public class UserController {
         return userRepository.findById(id)
                 .map(ResponseEntity::ok)
                 .orElse(ResponseEntity.notFound().build());
+    }
+// 4. OBTENER USUARIOS POR ROL (Lo que usa tu panel de Admin)
+    @GetMapping("/role/{role}")
+    public ResponseEntity<List<User>> getUsersByRole(@PathVariable Role role) {
+        // CORRECCIÓN: Usamos findByRole del repository (o del service si lo tienes ahí)
+        // No findByUsername, porque el parámetro es un Role, no un String.
+        return ResponseEntity.ok(userRepository.findByRole(role));
     }
 }

@@ -11,23 +11,25 @@ public class User {
     private Long id;
 
     @Column(unique = true, nullable = false)
-    private String username; // En tu caso, puede ser el correo o el DNI
+    private String username; 
 
     @Column(nullable = false)
     private String password;
 
     @Enumerated(EnumType.STRING)
     @Column(nullable = false)
-    private Role role; // ADMIN, STUDENT, TEACHER
+    private Role role; 
 
-    // NUEVO CAMPO: Control de seguridad para cambio de clave
     @Column(nullable = false)
     private boolean mustChangePassword = true; 
 
-    // Constructor vacío obligatorio para JPA
+    private String fullName; // El nuevo campo para el nombre completo
+
+    // --- CONSTRUCTOR ---
     public User() {}
 
-    // Getters y Setters
+    // --- GETTERS Y SETTERS ---
+
     public Long getId() {
         return id;
     }
@@ -60,12 +62,19 @@ public class User {
         this.role = role;
     }
 
-    // Getters y Setters para el nuevo campo
     public boolean isMustChangePassword() {
         return mustChangePassword;
     }
 
     public void setMustChangePassword(boolean mustChangePassword) {
         this.mustChangePassword = mustChangePassword;
+    }
+
+    public String getFullName() {
+        return fullName;
+    }
+
+    public void setFullName(String fullName) {
+        this.fullName = fullName;
     }
 }
